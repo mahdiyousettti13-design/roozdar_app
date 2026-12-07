@@ -1,0 +1,800 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   LOCAL PERSIAN RAY FONT FAMILY (4 CORE WEIGHTS, DEDUPLICATED)
+   Covers weights 300-950 cleanly while halving single-file HTML size
+   ========================================================= */
+@font-face {
+  font-family: 'Ray';
+  src: url('./assets/fonts/Ray.ttf') format('truetype');
+  font-weight: 300 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('./assets/fonts/Ray-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('./assets/fonts/Ray-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('./assets/fonts/Ray-ExtraBold.ttf') format('truetype');
+  font-weight: 800 950;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-canvas: hsl(217, 52%, 95%);
+  --bg-surface: hsl(217, 40%, 99%);
+  --bg-surface-muted: hsl(217, 36%, 93%);
+  --bg-glass: hsla(217, 52%, 99.5%, 0.52);
+  --bg-glass-strong: hsla(217, 50%, 99.5%, 0.78);
+  --bg-glass-control: hsla(217, 42%, 96.5%, 0.58);
+  --text-primary: hsl(217, 28%, 12%);
+  --text-secondary: hsl(217, 20%, 32%);
+  --text-muted: hsl(217, 16%, 46%);
+  --border-subtle: hsla(217, 44%, 48%, 0.18);
+  --border-strong: hsla(217, 44%, 44%, 0.32);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-border-glow: hsla(217, 80%, 62%, 0.22);
+  --glass-shadow: 0 16px 40px -14px rgba(37, 99, 235, 0.28), 0 4px 16px -6px rgba(0, 0, 0, 0.06);
+
+  --orb-1: hsla(217, 94%, 62%, 0.46);
+  --orb-2: hsla(226, 90%, 66%, 0.36);
+  --orb-3: hsla(212, 88%, 66%, 0.3);
+
+  --accent: #2563eb;
+  --accent-secondary: #3b82f6;
+  --accent-tertiary: #1d4ed8;
+  --accent-hover: #1d4ed8;
+  --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --accent-soft-strong: rgba(37, 99, 235, 0.24);
+  --accent-glow: rgba(37, 99, 235, 0.38);
+  --accent-contrast: #ffffff;
+
+  --night-bg-1: hsl(217, 46%, 8%);
+  --night-bg-2: hsl(217, 51%, 14%);
+  --night-bg-3: hsl(226, 52%, 19%);
+  --night-glow: hsla(217, 92%, 62%, 0.48);
+  --night-border: hsla(217, 72%, 78%, 0.28);
+  --night-tint: hsl(217, 78%, 89%);
+
+  --card-radius: 1.375rem;
+  --control-radius: 0.9rem;
+  --app-font: 'Ray', system-ui, -apple-system, sans-serif;
+  --density-card-pad: 1rem;
+  --density-gap: 0.75rem;
+  --vvh: 100dvh;
+  --vvt: 0px;
+  --keyboard-offset: 0px;
+}
+
+html.dark {
+  --bg-canvas: hsl(217, 36%, 6.5%);
+  --bg-surface: hsl(217, 32%, 11.5%);
+  --bg-surface-muted: hsl(217, 32%, 16%);
+  --bg-glass: hsla(217, 38%, 13%, 0.44);
+  --bg-glass-strong: hsla(217, 36%, 13%, 0.74);
+  --bg-glass-control: hsla(217, 36%, 19%, 0.46);
+  --text-primary: hsl(217, 24%, 97%);
+  --text-secondary: hsl(217, 20%, 81%);
+  --text-muted: hsl(217, 16%, 62%);
+  --border-subtle: hsla(217, 56%, 76%, 0.2);
+  --border-strong: hsla(217, 56%, 80%, 0.35);
+}
+
+html.amoled {
+  --bg-canvas: #000000;
+  --bg-surface: hsl(217, 24%, 6.5%);
+  --bg-surface-muted: hsl(217, 26%, 11.5%);
+  --bg-glass: hsla(217, 34%, 8.5%, 0.54);
+  --bg-glass-strong: hsla(217, 32%, 9.5%, 0.78);
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Ray', system-ui, -apple-system, sans-serif !important;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-performance='true'] {
+  scroll-behavior: auto;
+}
+
+html[data-font-size='sm'] {
+  font-size: 14px;
+}
+html[data-font-size='md'] {
+  font-size: 15.5px;
+}
+html[data-font-size='lg'] {
+  font-size: 17px;
+}
+html[data-font-size='xl'] {
+  font-size: 18.5px;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  min-height: var(--vvh, 100dvh);
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  transition: background-color 300ms ease, color 220ms ease;
+}
+
+/* Mobile soft-keyboard safe modal/drawer viewport tracking */
+.keyboard-safe-overlay {
+  top: var(--vvt, 0px);
+  left: 0;
+  right: 0;
+  height: var(--vvh, 100dvh);
+  bottom: auto;
+}
+
+.keyboard-safe-sheet {
+  max-height: calc(var(--vvh, 100dvh) - 1rem);
+}
+
+.keyboard-safe-drawer {
+  height: min(94dvh, calc(var(--vvh, 100dvh) - 0.5rem));
+}
+
+@media (min-width: 640px) {
+  .keyboard-safe-drawer {
+    height: min(86dvh, calc(var(--vvh, 100dvh) - 2rem));
+  }
+}
+
+html[data-keyboard-open='true'] .hide-on-keyboard {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(120%);
+}
+
+button,
+[role='button'],
+nav,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable='true'],
+[data-selectable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* =========================================================
+   FROSTED GLASSMORPHISM (ANDROID WEBVIEW + SAFARI SAFE)
+   NOTE: -webkit-backdrop-filter MUST always precede unprefixed
+   backdrop-filter so LightningCSS preserves BOTH declarations
+   in production APK builds (Chromium/Android WebView ignores
+   -webkit-backdrop-filter and requires unprefixed backdrop-filter).
+   ========================================================= */
+.app-card {
+  position: relative;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-subtle);
+  contain: layout style;
+  transition: border-color 150ms ease;
+}
+
+html[data-glass='true'] .app-card {
+  background: var(--bg-glass);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--bg-glass-strong) 56%, var(--bg-glass)) 0%,
+    color-mix(in srgb, var(--bg-glass) 84%, var(--accent-soft)) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    0 10px 26px -14px rgba(0, 0, 0, 0.16);
+}
+
+/* Avoid redundant nested double backdrop-filter inside cards */
+html[data-glass='true'] .app-card .app-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-glass='false'] .app-card {
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.14);
+}
+
+/* Modals, bottom sheets & toasts: Crisp translucent frosted glass */
+html[data-glass='true'] .app-card-strong {
+  background: var(--bg-glass-strong);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--bg-glass-strong) 74%, var(--bg-glass)) 0%,
+    color-mix(in srgb, var(--bg-glass-strong) 68%, var(--accent-soft)) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  isolation: isolate;
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    var(--glass-shadow);
+}
+
+html[data-glass='false'] .app-card-strong {
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.22);
+}
+
+/* Bottom Navigation Bar & sticky bars: Rich frosted glass with GPU layer promotion for Android WebView */
+html[data-glass='true'] .app-card-glass {
+  background: var(--bg-glass);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--bg-glass) 88%, var(--bg-glass-strong)) 0%,
+    color-mix(in srgb, var(--bg-glass) 78%, var(--accent-soft)) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  backdrop-filter: blur(28px) saturate(195%);
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    0 14px 36px -8px rgba(0, 0, 0, 0.32);
+}
+
+html[data-glass='false'] .app-card-glass {
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.18);
+}
+
+/* Keep strong, visible frosted glass on mobile / Capacitor Android APK viewports */
+@media (max-width: 768px) {
+  html[data-glass='true'] .app-card {
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+  html[data-glass='true'] .app-card-strong {
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    backdrop-filter: blur(24px) saturate(185%);
+  }
+  html[data-glass='true'] .app-card-glass {
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+  }
+}
+
+/* Off-screen paint skipping for long lists (History, Shop, Ranks, Achievements) */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 116px;
+}
+
+.cv-auto-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+
+.app-control {
+  border-radius: var(--control-radius);
+}
+
+/* Nested surface inside cards — crisp semi-transparent tint without redundant double backdrop-filter */
+.glass-inset {
+  background: var(--bg-glass-control);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-accent-grad {
+  background: var(--accent-grad);
+  color: var(--accent-contrast);
+  box-shadow:
+    0 8px 20px -8px var(--accent-glow),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.btn-accent-grad:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-accent-grad:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   LIGHTWEIGHT AURORA & RING ANIMATIONS
+   (GPU compositor transform & opacity only)
+   ========================================================= */
+@keyframes aurora-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale(1.1);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.06);
+  }
+}
+
+/* Pure radial aurora gradients with WebView-safe fallbacks (work even on Chromium < 111) */
+.aurora-grad-1 {
+  background: radial-gradient(circle at center, var(--orb-1) 0%, transparent 72%);
+}
+.aurora-grad-2 {
+  background: radial-gradient(circle at center, var(--orb-2) 0%, transparent 72%);
+}
+.aurora-grad-3 {
+  background: radial-gradient(circle at center, var(--orb-3) 0%, transparent 72%);
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  .aurora-grad-1 {
+    background: radial-gradient(
+      circle at center,
+      var(--orb-1) 0%,
+      color-mix(in srgb, var(--orb-1) 52%, transparent) 32%,
+      color-mix(in srgb, var(--orb-1) 16%, transparent) 58%,
+      transparent 74%
+    );
+  }
+  .aurora-grad-2 {
+    background: radial-gradient(
+      circle at center,
+      var(--orb-2) 0%,
+      color-mix(in srgb, var(--orb-2) 50%, transparent) 32%,
+      color-mix(in srgb, var(--orb-2) 14%, transparent) 58%,
+      transparent 74%
+    );
+  }
+  .aurora-grad-3 {
+    background: radial-gradient(
+      circle at center,
+      var(--orb-3) 0%,
+      color-mix(in srgb, var(--orb-3) 48%, transparent) 32%,
+      color-mix(in srgb, var(--orb-3) 14%, transparent) 58%,
+      transparent 74%
+    );
+  }
+}
+
+.aurora-orb-1 {
+  animation: aurora-drift-1 20s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-orb-2 {
+  animation: aurora-drift-2 24s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-orb-3 {
+  animation: aurora-drift-3 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Continuous silky orbital ring rotation & breathing halo */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aura-breathe {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.38;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.64;
+  }
+}
+
+.orbit-ring-slow {
+  animation: orbit-spin 26s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-ring-reverse {
+  animation: orbit-spin-reverse 38s linear infinite;
+  transform-origin: center;
+}
+
+.aura-breathe {
+  animation: aura-breathe 4.4s ease-in-out infinite;
+}
+
+/* Subtle shimmer sweep */
+@keyframes progress-shimmer {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.progress-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: progress-shimmer 2.8s ease-in-out infinite;
+}
+
+/* Night reflection twinkling stars */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.night-star {
+  animation: twinkle var(--twinkle-dur, 3.4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* =========================================================
+   ALWAYS-FAST HYBRID GLASSMORPHISM MODE (ANDROID APK TUNED)
+   - Scrolling cards (.app-card): zero-blur optical frosted glass
+     (semi-transparent sheen + crisp specular hairline over static aurora)
+   - Fixed overlays (.app-card-glass, .app-card-strong): lightweight real
+     backdrop-filter blur (12-14px) with -webkit- prefix placed FIRST for
+     LightningCSS preservation in production APK builds
+   - Infinite ambient/shimmer animations stay disabled
+   - Ultra-short GPU micro-transitions (100-140ms) preserved for crisp feel
+   ========================================================= */
+html[data-performance='true'],
+html[data-performance='true'] body {
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+
+html[data-performance='true'] *,
+html[data-performance='true'] *::before,
+html[data-performance='true'] *::after {
+  will-change: auto !important;
+}
+
+/* Keep generic transitions snappy & lightweight (no sluggish 300ms+ layout churn) */
+html[data-performance='true'] .transition-all {
+  transition-property: opacity, transform, background-color, border-color, color !important;
+  transition-duration: 120ms !important;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+html[data-performance='true'] .duration-200,
+html[data-performance='true'] .duration-300,
+html[data-performance='true'] .duration-500 {
+  transition-duration: 130ms !important;
+}
+
+/* Disable continuous / infinite background animations to keep GPU idle */
+html[data-performance='true'] .aurora-orb-1,
+html[data-performance='true'] .aurora-orb-2,
+html[data-performance='true'] .aurora-orb-3,
+html[data-performance='true'] .orbit-ring-slow,
+html[data-performance='true'] .orbit-ring-reverse,
+html[data-performance='true'] .aura-breathe,
+html[data-performance='true'] .night-star,
+html[data-performance='true'] .progress-shimmer::after,
+html[data-performance='true'] .animate-pulse,
+html[data-performance='true'] .animate-bounce,
+html[data-performance='true'] .animate-ping {
+  animation: none !important;
+}
+
+html[data-performance='true'] .night-star {
+  opacity: 0.68;
+}
+
+/* Disable backdrop-blur on full-screen modal scrims & scrolling utility chips */
+html[data-performance='true'] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Strip expensive SVG drop-shadows & heavy multi-layer list shadows */
+html[data-performance='true'] [class*="drop-shadow"] {
+  filter: none !important;
+}
+
+html[data-performance='true'] [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+/* Scrolling cards: Zero-blur optical frosted glass over the static aurora gradient */
+html[data-performance='true'] .app-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--bg-glass-strong) !important;
+  border-color: var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    0 2px 8px -4px rgba(0, 0, 0, 0.12) !important;
+  contain: layout style paint;
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  html[data-performance='true'] .app-card {
+    background: linear-gradient(
+      152deg,
+      color-mix(in srgb, var(--bg-glass-strong) 82%, var(--bg-glass)) 0%,
+      color-mix(in srgb, var(--bg-glass-strong) 68%, var(--bg-glass)) 70%,
+      color-mix(in srgb, var(--bg-glass-strong) 64%, var(--accent-soft)) 100%
+    ) !important;
+  }
+}
+
+/* Nested cards inside cards stay lightweight and slightly calmer */
+html[data-performance='true'] .app-card .app-card {
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight) !important;
+}
+
+/* Crisp translucent inner controls/surfaces with zero blur */
+html[data-performance='true'] .glass-inset {
+  background: var(--bg-glass-control) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Modals, bottom sheets & toasts: Lightweight real frosted blur (background is stationary) */
+html[data-performance='true'] .app-card-strong {
+  background: var(--bg-glass-strong) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  isolation: isolate;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    0 12px 28px -10px rgba(0, 0, 0, 0.28) !important;
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  html[data-performance='true'] .app-card-strong {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--bg-glass-strong) 86%, var(--bg-glass)) 0%,
+      color-mix(in srgb, var(--bg-glass-strong) 76%, var(--accent-soft)) 100%
+    ) !important;
+  }
+}
+
+/* Floating Bottom Navigation & sticky bars: Lightweight real frosted blur on GPU layer */
+html[data-performance='true'] .app-card-glass {
+  background: var(--bg-glass) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
+  backdrop-filter: blur(12px) saturate(155%) !important;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-border-glow),
+    0 8px 22px -8px rgba(0, 0, 0, 0.24) !important;
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  html[data-performance='true'] .app-card-glass {
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--bg-glass-strong) 54%, var(--bg-glass)) 0%,
+      color-mix(in srgb, var(--bg-glass) 82%, var(--accent-soft)) 100%
+    ) !important;
+  }
+}
+
+/* Primary accent buttons keep vibrant gradient, specular top line & snappy press scale */
+html[data-performance='true'] .btn-accent-grad {
+  background: var(--accent-grad) !important;
+  box-shadow:
+    0 4px 12px -4px var(--accent-glow),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28) !important;
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html[data-performance='true'] .btn-accent-grad:hover:not(:disabled) {
+  filter: none !important;
+}
+
+html[data-performance='true'] .btn-accent-grad:active:not(:disabled) {
+  transform: scale(0.96) !important;
+}
+
+/* Smooth compact press feedback on buttons & checkboxes */
+html[data-performance='true'] button:active:not(:disabled) {
+  transition-duration: 90ms;
+}
+
+/* Subtle modal entrance fade (GPU opacity only) */
+@keyframes fast-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-performance='true'] .keyboard-safe-overlay {
+  animation: fast-modal-fade 115ms ease-out;
+}
+
+html[data-performance='true'] .fullscreen-statusbar-scrim {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg-canvas) 82%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas) 44%, transparent) 58%,
+    transparent 100%
+  ) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .aurora-orb-3,
+  .orbit-ring-slow,
+  .orbit-ring-reverse,
+  .aura-breathe,
+  .night-star,
+  .progress-shimmer::after {
+    animation: none !important;
+  }
+  .night-star {
+    opacity: 0.65;
+  }
+}
+
+/* Safe area padding for notched & Android status/nav bar mobile devices */
+html.app-fullscreen .pt-safe {
+  padding-top: max(0.75rem, var(--native-safe-top, env(safe-area-inset-top)));
+}
+html.app-fullscreen .pt-safe-tight {
+  padding-top: var(--native-safe-top, env(safe-area-inset-top));
+}
+html.app-fullscreen .pb-safe {
+  padding-bottom: max(0.35rem, var(--native-safe-bottom, env(safe-area-inset-bottom)));
+}
+html.app-fullscreen .sticky-top-safe {
+  top: max(0.5rem, var(--native-safe-top, env(safe-area-inset-top)));
+}
+html.app-fullscreen .top-safe-inset {
+  top: calc(max(0.75rem, var(--native-safe-top, env(safe-area-inset-top))) + 0.25rem);
+}
+
+html:not(.app-fullscreen) .pt-safe {
+  padding-top: 0.75rem;
+}
+html:not(.app-fullscreen) .pt-safe-tight {
+  padding-top: 0px;
+}
+html:not(.app-fullscreen) .pb-safe {
+  padding-bottom: 0.35rem;
+}
+html:not(.app-fullscreen) .sticky-top-safe {
+  top: 0.5rem;
+}
+html:not(.app-fullscreen) .top-safe-inset {
+  top: 1.25rem;
+}
+
+/* Hide all scrollbars cleanly app-wide while preserving native touch scrolling */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+html.app-fullscreen body {
+  min-height: 100dvh;
+}
+
+/* Subtle theme-matched gradient scrim under Android status bar when scrolled in fullscreen */
+.fullscreen-statusbar-scrim {
+  height: calc(max(1.75rem, env(safe-area-inset-top, 24px)) + 1.1rem);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg-canvas) 84%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas) 56%, transparent) 55%,
+    color-mix(in srgb, var(--bg-canvas) 18%, transparent) 84%,
+    transparent 100%
+  );
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle crescent moon top-left -->
+  <path d="M168 128c-28 12-42 44-30 72 12 28 44 42 72 30-26 6-52-10-58-36-6-26 8-52 32-62-5-2-11-4-16-4z" fill="#fde68a" opacity="0.9"/>
+  <circle cx="222" cy="140" r="6" fill="#fef3c7" opacity="0.85"/>
+  <circle cx="242" cy="162" r="4" fill="#fef3c7" opacity="0.65"/>
+  <!-- Minimalist planner checkmark glyph -->
+  <path d="M168 274l62 62 126-132" fill="none" stroke="url(#check)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle horizontal journal lines -->
+  <rect x="164" y="382" width="184" height="16" rx="8" fill="#ffffff" opacity="0.32"/>
+</svg>

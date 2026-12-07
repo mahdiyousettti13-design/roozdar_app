@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label_today">روزدار · کارهای امروز</string>
+    <string name="widget_desc_today">نمایش و تیک زدن مستقیم کارها، روتین‌ها و چله‌های امروز روی صفحه اصلی</string>
+
+    <string name="widget_label_chelle">روزدار · چله ۴۰ روزه</string>
+    <string name="widget_desc_chelle">حلقه پیشرفت ۴۰ مرحله‌ای، محافظ‌ها و ثبت سریع انجام امروز چله</string>
+
+    <string name="widget_label_summary">روزدار · خلاصه روز</string>
+    <string name="widget_desc_summary">درصد پیشرفت روزانه، سطح، سکه و زمان باقی‌مانده تا پایان روز</string>
+
+    <string name="widget_label_skills">روزدار · مهارت‌ها</string>
+    <string name="widget_desc_skills">نمایش سطح و نوار پیشرفت مهارت‌های برتر</string>
+
+    <string name="widget_label_goals">روزدار · اهداف</string>
+    <string name="widget_desc_goals">نمایش درصد پیشرفت و مراحل انجام‌شده اهداف فعال</string>
+
+    <string name="widget_label_habits">روزدار · عادت‌های لحظه‌ای</string>
+    <string name="widget_desc_habits">ثبت سریع عادت‌های مثبت و منفی با یک لمس</string>
+
+    <string name="widget_label_countdowns">روزدار · شمارش معکوس</string>
+    <string name="widget_desc_countdowns">روزهای باقی‌مانده تا رویدادها و تاریخ‌های مهم</string>
+
+    <string name="widget_config_title">تنظیمات ویجت روزدار</string>
+</resources>

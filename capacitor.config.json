@@ -1,0 +1,19 @@
+{
+  "appId": "ir.roozdar.planner",
+  "appName": "روزدار",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#050b16",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#2563eb"
+    }
+  }
+}

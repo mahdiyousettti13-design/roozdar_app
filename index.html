@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="app-fullscreen">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>روزدار — پلنر روزانه و دفترچه شبانه</title>
+    <meta name="description" content="اپلیکیشن پلنر روزانه، مدیریت کارها، روتین‌ها و دفترچه جمع‌بندی شبانه ۱۰۰٪ آفلاین با تقویم شمسی و طراحی راست‌چین فارسی." />
+    <meta property="og:title" content="روزدار — پلنر روزانه و دفترچه شبانه" />
+    <meta property="og:description" content="اپلیکیشن پلنر روزانه، مدیریت کارها، روتین‌ها و دفترچه جمع‌بندی شبانه ۱۰۰٪ آفلاین با تقویم شمسی و طراحی راست‌چین فارسی." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="روزدار" />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var boot = null;
+          try {
+            var bootRaw = localStorage.getItem('roozdar_boot_theme_v1');
+            if (bootRaw) boot = JSON.parse(bootRaw);
+          } catch (e) {}
+
+          var s = null;
+          try {
+            var sRaw = localStorage.getItem('roozdar_v2_settings');
+            if (sRaw) s = JSON.parse(sRaw);
+          } catch (e) {}
+
+          var mode = (s && s.themeMode) || (boot && boot.mode) || 'system';
+          var preset = (s && s.accentPreset) || (boot && boot.preset) || 'ocean';
+          var fullscreen = s && typeof s.fullscreen === 'boolean'
+            ? s.fullscreen
+            : (boot && typeof boot.fullscreen === 'boolean' ? boot.fullscreen : true);
+          var fontSize = (s && s.fontSize) || (boot && boot.fontSize) || 'md';
+          var perf = s && typeof s.performanceMode === 'boolean'
+            ? s.performanceMode
+            : (boot && typeof boot.performanceMode === 'boolean' ? boot.performanceMode : false);
+
+          var prestigeMap = {
+            prestige_matrix: '#020b05',
+            prestige_amethyst: '#090414',
+            prestige_solar_emperor: '#0f0602',
+            prestige_obsidian_rose: '#0c0609',
+            prestige_royal_gold: '#080705',
+            prestige_cyberpunk: '#080617',
+            prestige_night_emerald: '#03110d',
+            prestige_dark_ruby: '#120408'
+          };
+
+          var isPrestige = Boolean(prestigeMap[preset]);
+          var prefersDark = Boolean(
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+          var isDark = isPrestige || mode === 'dark' || mode === 'amoled' || (mode === 'system' && prefersDark);
+          var isAmoled = !isPrestige && mode === 'amoled';
+
+          root.classList.toggle('dark', isDark);
+          root.classList.toggle('amoled', isAmoled);
+          root.classList.toggle('app-fullscreen', fullscreen);
+          root.setAttribute('data-font-size', fontSize);
+          root.setAttribute('data-glass', 'true');
+          root.setAttribute('data-performance', 'true');
+
+          var bg = '';
+          var surf = '';
+          var txt = '';
+          var acc = '';
+
+          if (
+            boot &&
+            boot.bgCanvas &&
+            boot.mode === mode &&
+            boot.preset === preset &&
+            Boolean(boot.isDark) === isDark
+          ) {
+            bg = boot.bgCanvas;
+            surf = boot.bgSurface || '';
+            txt = boot.textPrimary || '';
+            acc = boot.accent || '';
+          } else if (isPrestige) {
+            bg = prestigeMap[preset];
+            txt = '#f8fafc';
+          } else if (isAmoled) {
+            bg = '#000000';
+            surf = '#101216';
+            txt = '#f8fafc';
+          } else if (isDark) {
+            bg = '#0b101a';
+            surf = '#141c2b';
+            txt = '#f8fafc';
+          } else {
+            bg = '#edf2fa';
+            surf = '#fcfdff';
+            txt = '#161d29';
+          }
+
+          if (bg) {
+            root.style.backgroundColor = bg;
+            root.style.setProperty('--bg-canvas', bg);
+            var mt = document.querySelector('meta[name="theme-color"]');
+            if (mt) mt.setAttribute('content', bg);
+          }
+          if (surf) root.style.setProperty('--bg-surface', surf);
+          if (txt) root.style.setProperty('--text-primary', txt);
+          if (acc) root.style.setProperty('--accent', acc);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--accent)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
